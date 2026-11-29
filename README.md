@@ -10,7 +10,6 @@ It includes a complete APB3 system design with one master and two slave modules,
 The **AMBA APB3** protocol is a simple, low-power bus designed for connecting peripherals in System-on-Chip (SoC) architectures.  
 This implementation demonstrates the APB3 control logic, address decoding, and data transfer mechanism between a single master and multiple slave devices.
 
----
 
 ## Features
 
@@ -22,25 +21,20 @@ This implementation demonstrates the APB3 control logic, address decoding, and d
 - Modular design suitable for integration with larger SoC architectures  
 
 
----
-
 ## Master-Slave Diagram
 
 ![Master Slave Diagram](ms.png)
 
----
 
 ## RTL Schematic
 
 ![RTL Diagram](rtl.png)
 
----
 
 ## FSM Diagram
 
 ![FSM Diagram](fsm.png)
 
----
 
 ## Verification
 ![Verification, GTKWave](verif.png)
