@@ -42,7 +42,7 @@ This implementation demonstrates the APB3 control logic, address decoding, and d
 
 ---
 
-
+## Verification
 ![Verification, GTKWave](verif.png)
 
 
@@ -63,6 +63,10 @@ The design was simulated and verified across multiple tools to ensure portabilit
 - Data read and write cycles  
 - Address decoding for multiple slaves  
 - Timing and synchronization verification  
+
+
+## Verification
+![Verification, GTKWave](verif.png)
 
 ---
 
