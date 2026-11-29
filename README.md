@@ -36,10 +36,6 @@ This implementation demonstrates the APB3 control logic, address decoding, and d
 ![FSM Diagram](fsm.png)
 
 
-## Verification
-![Verification, GTKWave](verif.png)
-
-
 ## Simulation and Verification
 
 The design was simulated and verified across multiple tools to ensure portability and reliability.
