@@ -1,10 +1,10 @@
-module master(pclk,presetn,pready,ptransfer,pwrite,psel,penable,paddr,pwdata,prdata,paddr_bus,pwdata_bus,pwrite_bus);
+module master(pclk,presetn,pready,ptransfer,pwrite,psel1,psel2,penable,paddr,pwdata,prdata1,prdata2,paddr_bus,pwdata_bus,pwrite_bus);
 input[31:0]pwdata_bus,paddr_bus;
 input pwrite_bus;
 input pclk,presetn,pready,ptransfer;
-output reg pwrite,psel,penable;
+output reg pwrite,psel1,psel2,penable;
 output reg[31:0]paddr,pwdata;
-input[31:0]prdata;
+input[31:0]prdata1,prdata2;
  //The first [31:0] describes the width of each register,
  ////while the second [31:0] describes the number of elements (32)
 
@@ -41,7 +41,15 @@ penable = 1'b0;
 
                 setup:begin
                                 ns = access;
-                                psel = 1'b1;
+                                if(paddr[31] == 0)begin 
+                                    psel1 = 1'b1;
+                                    psel2 = 1'b0;
+                                end 
+                                else begin 
+                                    psel2 = 1'b1;
+                                    psel1 = 1'b0;
+                                end
+                                //psel = 1'b1;
                 end
 
                 access:begin
@@ -61,21 +69,35 @@ penable = 1'b0;
 end
 endmodule
 
-module slave(input pclk,presetn,pwrite,psel,penable,output pready,input[31:0]pwdata,paddr,output reg[31:0]prdata);
+module slave_one(input pclk,presetn,pwrite,psel1,penable,output pready,input[31:0]pwdata,paddr,output reg[31:0]prdata);
 reg[31:0]dataf;
 assign pready = 1'b1;
 always@(posedge pclk or negedge presetn)begin
         if(~presetn)
                 dataf <= 0;
         else begin
-                        if(pwrite == 1 && penable == 1 && psel == 1)
+                        if(pwrite == 1 && penable == 1 && psel1 == 1)
                                 dataf <= pwdata;
-                        else if(pwrite == 0 && penable == 1 && psel == 1)
+                        else if(pwrite == 0 && penable == 1 && psel1 == 1)
                                 prdata <= dataf;
         end
 end
 endmodule
 
+module slave_two(input pclk,presetn,pwrite,psel2,penable,output pready,input[31:0]pwdata,paddr,output reg[31:0]prdata);
+reg[31:0]dataf;
+assign pready = 1'b1;
+always@(posedge pclk or negedge presetn)begin
+        if(~presetn)
+                dataf <= 0;
+        else begin
+                        if(pwrite == 1 && penable == 1 && psel2 == 1)
+                                dataf <= pwdata;
+                        else if(pwrite == 0 && penable == 1 && psel2 == 1)
+                                prdata <= dataf;
+        end
+end
+endmodule
 
 
 
@@ -92,8 +114,8 @@ module vlsi(
     input [31:0] pwdata_bus
             );
 
- wire psel,penable,pwrite,pready;
- wire [31:0] paddr,pwdata,prdata;
+ wire psel1,psel2,penable,pwrite,pready;
+ wire [31:0] paddr,pwdata,prdata1,prdata2,prdata;
 
 
 
@@ -112,15 +134,29 @@ master m1(.pclk(pclk),
           .pwrite_bus(pwrite_bus)
           );
 
-slave s1(.pclk(pclk),
+slave_one s1(.pclk(pclk),
          .presetn(presetn),
          .pwrite(pwrite),
-         .psel(psel),
+         .psel(psel1),
          .penable(penable),
          .pready(pready),
          .paddr(paddr),
          .pwdata(pwdata),
-         .prdata(prdata)
+         .prdata(prdata2)
+         );
+
+slave_two s2(.pclk(pclk),
+         .presetn(presetn),
+         .pwrite(pwrite),
+         .psel(psel2),
+         .penable(penable),
+         .pready(pready),
+         .paddr(paddr),
+         .pwdata(pwdata),
+         .prdata(prdata2)
          );
 
 endmodule 
+
+
+
