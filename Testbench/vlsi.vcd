@@ -1,5 +1,5 @@
 $date
-	Fri Sep 25 23:26:06 2026
+	Fri Sep 25 23:59:17 2026
 $end
 $version
 	Icarus Verilog
@@ -17,25 +17,25 @@ $var reg 1 & pwrite_bus $end
 $scope module v1 $end
 $var wire 32 ' paddr_bus [31:0] $end
 $var wire 1 " pclk $end
-$var wire 1 ( pready $end
 $var wire 1 # presetn $end
 $var wire 1 $ ptransfer $end
-$var wire 32 ) pwdata_bus [31:0] $end
+$var wire 32 ( pwdata_bus [31:0] $end
 $var wire 1 & pwrite_bus $end
-$var wire 1 * pwrite $end
-$var wire 32 + pwdata [31:0] $end
-$var wire 1 , psel $end
+$var wire 1 ) pwrite $end
+$var wire 32 * pwdata [31:0] $end
+$var wire 1 + psel $end
+$var wire 1 , pready $end
 $var wire 32 - prdata [31:0] $end
 $var wire 1 . penable $end
 $var wire 32 / paddr [31:0] $end
 $scope module m1 $end
 $var wire 32 0 paddr_bus [31:0] $end
 $var wire 1 " pclk $end
-$var wire 1 ( pready $end
 $var wire 1 # presetn $end
 $var wire 1 $ ptransfer $end
 $var wire 32 1 pwdata_bus [31:0] $end
 $var wire 1 & pwrite_bus $end
+$var wire 1 , pready $end
 $var wire 32 2 prdata [31:0] $end
 $var parameter 2 3 access $end
 $var parameter 2 4 idle $end
@@ -44,21 +44,22 @@ $var reg 2 6 ns [1:0] $end
 $var reg 32 7 paddr [31:0] $end
 $var reg 1 . penable $end
 $var reg 2 8 ps [1:0] $end
-$var reg 1 , psel $end
+$var reg 1 + psel $end
 $var reg 32 9 pwdata [31:0] $end
-$var reg 1 * pwrite $end
+$var reg 1 ) pwrite $end
 $upscope $end
 $scope module s1 $end
 $var wire 32 : paddr [31:0] $end
 $var wire 1 " pclk $end
 $var wire 1 . penable $end
-$var wire 1 ( pready $end
 $var wire 1 # presetn $end
-$var wire 1 , psel $end
+$var wire 1 + psel $end
 $var wire 32 ; pwdata [31:0] $end
-$var wire 1 * pwrite $end
-$var reg 32 < dataf [31:0] $end
-$var reg 32 = prdata [31:0] $end
+$var wire 1 ) pwrite $end
+$var reg 2 < count [1:0] $end
+$var reg 32 = dataf [31:0] $end
+$var reg 32 > prdata [31:0] $end
+$var reg 1 , pready $end
 $upscope $end
 $upscope $end
 $upscope $end
@@ -71,12 +72,13 @@ b10 3
 $end
 #0
 $dumpvars
+bx >
 bx =
 b0 <
 b0 ;
 b0 :
 b0 9
-b0 8
+bx 8
 b0 7
 b0 6
 bx 2
@@ -85,160 +87,179 @@ b0 0
 b0 /
 0.
 bx -
-0,
-b0 +
-0*
-b0 )
-1(
+x,
+0+
+b0 *
+0)
+b0 (
 b0 '
 0&
 b0 %
 0$
-0#
+x#
 0"
 b0 !
 $end
-#4
-1#
 #5
+b0 8
+b0 =
+0#
 1"
+#9
+1#
 #10
 0"
 #15
 1"
-#16
+#20
+0"
+#21
 b1 6
-b10010001101000101011001111000 +
+b10010001101000101011001111000 *
 b10010001101000101011001111000 9
 b10010001101000101011001111000 ;
 b10001000100010001000100010001 /
 b10001000100010001000100010001 7
 b10001000100010001000100010001 :
-1*
+1)
 1&
 b10010001101000101011001111000 %
-b10010001101000101011001111000 )
+b10010001101000101011001111000 (
 b10010001101000101011001111000 1
 1$
 b10001000100010001000100010001 !
 b10001000100010001000100010001 '
 b10001000100010001000100010001 0
-#20
-0"
 #25
-1,
+1+
 b10 6
 b1 8
 1"
 #30
 0"
 #35
-b1 6
 1.
-1,
+1+
 b10 8
 1"
 #40
-1.
-1,
-b0 6
 0"
-0$
 #45
-0.
+b10010001101000101011001111000 =
 0,
-b10010001101000101011001111000 <
-b0 8
+b1 <
+1.
+1+
 1"
+0$
 #50
 0"
 #55
+b10 <
 1"
 #60
 0"
 #65
+b11 <
 1"
 #70
 0"
 #75
+b0 6
+1.
+1+
+b0 <
+1,
 1"
 #80
-b1 6
-0*
 0"
+#85
+b1 8
+b10010001101000101011001111000 -
+b10010001101000101011001111000 2
+b10010001101000101011001111000 >
+0,
+b1 <
+0.
+1+
+b10 6
+0)
+1"
 0&
 1$
-#85
-1,
-b10 6
-b1 8
-1"
 #90
 0"
 #95
-b1 6
 1.
-1,
+1+
 b10 8
 1"
 #100
 0"
 #105
-b10 6
-0.
-1,
-b10010001101000101011001111000 -
-b10010001101000101011001111000 2
-b10010001101000101011001111000 =
-b1 8
+b10 <
 1"
 #110
 0"
 #115
-b1 6
-1.
-1,
-b10 8
+b11 <
 1"
 #120
 0"
 #125
-b10 6
-0.
+b1 6
+1.
+1+
+b0 <
 1,
-b1 8
 1"
 #130
 0"
 #135
-1.
-b10 8
-1,
-b0 6
-1"
-0$
-#140
-0"
-#145
+b10 6
 0.
+1+
+b1 8
 0,
-b0 8
+b1 <
+1"
+#140
+1+
+b10 6
+0"
+0$
+#145
+1.
+1+
+b10 8
 1"
 #150
 0"
 #155
+b10 <
 1"
 #160
 0"
 #165
+b11 <
 1"
 #170
 0"
 #175
+b0 6
+1.
+1+
+b0 <
+1,
 1"
 #180
 0"
 #185
+0.
+0+
+b0 8
+0,
+b1 <
 1"
 #190
 0"
@@ -248,3 +269,5 @@ b0 8
 0"
 #205
 1"
+#210
+0"
